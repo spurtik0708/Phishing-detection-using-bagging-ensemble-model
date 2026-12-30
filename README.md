@@ -1,12 +1,32 @@
 # Phishing Detection — Bagging Ensemble
-Decision Trees + Bagging ensemble to classify phishing URLs.
-## Approach
-Feature exploration, tuning, ensemble evaluation in notebook. Metrics as shown in notebook outputs only.
-Author: Spurthik Gurram · Portfolio: https://spurthik.onrender.com/
+
+ML classification of phishing URLs.
+
+![Status](https://img.shields.io/badge/status-live-brightgreen)
+![Author](https://img.shields.io/badge/author-Spurthik%20Gurram-blue)
+
+## Live demo
+See portfolio: https://spurthik.onrender.com/
 
 ## Features
-- Bagging ensemble notebook + predict.py URL feature extraction (length, dots, https, digits, special chars)
-## Run
-Notebook for training; `python predict.py <url>` for features
+- Decision Trees + Bagging ensemble
+- predict.py URL feature extraction
+- Notebook training/evaluation
+
+## Tech stack
+Python · scikit-learn · Jupyter
+
+## How to run
+Run notebook; `python predict.py <url>`
+
+## Project structure
+- Original implementation preserved
+- `upgraded.html` / helper module: advanced version with new features
+- `README.md`: this documentation
+
 ## Limitations
 Metrics from notebook outputs only.
+
+## Author
+Spurthik Gurram — Data Analytics & Automation, PwC India.
+Portfolio: https://spurthik.onrender.com/ · GitHub: https://github.com/spurtik0708
