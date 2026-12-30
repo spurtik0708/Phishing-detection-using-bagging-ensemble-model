@@ -1,87 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="This website is develop for identify the safety of url.">
-    <meta name="keywords" content="phishing url,phishing,cyber security,machine learning,classifier,python">
-    <meta name="author" content="Phishing">
-
-    <!-- BootStrap -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
-        integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
-        
-    <link href="static/styles.css" rel="stylesheet">
-    <title>URL detection</title>
-    
-</head>
-
-<body>
-    
-<div class=" container">
-    <div class="row">
-        <div class="form col-md" id="form1">
-            <h2>PHISHING URL DETECTION</h2>
-    
-            <br>
-            <form action="/" method ="post">
-                <input type="text" class="form__input" name ='url' id="url" placeholder="Enter URL" required="" />
-                <label for="url" class="form__label">URL</label>
-                <button class="button" role="button" >Check here</button>
-            </form>
-           
-    </div>
-    
-    <div class="col-md" id="form2">
-        
-        <br>
-        <h6 class = "right "><a href= {{ url }} target="_blank">{{ url }}</a></h6>
-           
-        <br>
-        <h3 id="prediction"></h3>
-        <button class="button2" id="button2" role="button" onclick="window.open('{{url}}')" target="_blank" >Still want to Continue</button>
-        <button class="button1" id="button1" role="button"  onclick="window.open('{{url}}')" target="_blank">Continue</button>
-    </div> 
-</div>
-<br>
-
-</div>
-
-    <!-- JavaScript -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
-        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-        crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"
-        integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI"
-        crossorigin="anonymous"></script>
-
-    
-    <script>
-        
-            let x = '{{xx}}';
-            let num = x*100;
-            if (0<=x && x<0.50){
-                num = 100-num;
-            }
-            let txtx = num.toString();
-            if(x<=1 && x>=0.50){
-                var label = "Website is "+txtx +"% safe to use...";
-                document.getElementById("prediction").innerHTML = label;
-                document.getElementById("button1").style.display="block";
-            }
-            else if (0<=x && x<0.50){
-                var label = "Website is "+txtx +"% unsafe to use..."
-                document.getElementById("prediction").innerHTML = label ;
-                document.getElementById("button2").style.display="block";
-            }
-        
-    </script>
-    
-</body>
-
-</html>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phishing Detection — Bagging Ensemble</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 15% 0,#ef444433,transparent),radial-gradient(700px 500px at 90% 15%,#0ea5e933,transparent),#070b14;color:#f8fafc;min-height:100vh}
+.wrap{max-width:1080px;margin:auto;padding:32px 20px 52px}.badge{background:#ef4444;color:#fff;font-weight:900;padding:6px 14px;border-radius:999px;letter-spacing:.12em;font-size:12px}
+h1{font-size:clamp(48px,9vw,88px);margin:16px 0 8px;letter-spacing:-.05em}h1 span{color:#f87171}.sub{color:#cbd5e1;font-size:18px;max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}.stat,.card{background:linear-gradient(160deg,#121c2e,#0c1424);border:1px solid #334155;border-radius:20px;padding:20px;box-shadow:0 18px 45px #0007}
+.stat b{font-size:30px;display:block}.stat span{color:#94a3b8;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:800}
+.form{display:flex;gap:10px;flex-wrap:wrap}input{flex:1;min-width:260px;padding:16px;border-radius:14px;border:1px solid #334155;background:#0f172a;color:#fff;font:inherit}
+button{background:#ef4444;color:#fff;border:0;padding:14px 22px;border-radius:999px;font-weight:900;cursor:pointer}button.secondary{background:#1e293b;border:1px solid #334155}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}.meta{color:#94a3b8;line-height:1.6}
+#verdict{font-size:28px;font-weight:950}.safe{color:#34d399}.risk{color:#f87171}.warn{color:#fbbf24}
+.bar{height:14px;background:#1e293b;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#fbbf24,#ef4444);transition:width .3s}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main class="wrap"><span class="badge">ML SECURITY · DEMO</span>
+<h1>Phishing <span>Detection</span></h1>
+<p class="sub">Bagging ensemble research project with a live URL feature checker. Paste a URL to inspect the signals the model family uses.</p>
+<p class="meta">Demo heuristic in the browser — the trained bagging model lives in the notebook / predict.py. Not a security guarantee.</p>
+<section class="stats"><div class="stat"><b>Bagging</b><span>Ensemble</span></div>
+<div class="stat"><b>Decision Trees</b><span>Base learners</span></div>
+<div class="stat"><b id="sChecks">0</b><span>URLs checked</span></div>
+<div class="stat"><b id="sRisk">—</b><span>Last risk</span></div></section>
+<section class="card"><div class="form"><input id="url" placeholder="Paste a URL… e.g. https://example.com/login">
+<button id="checkBtn">Check URL</button><button class="secondary" id="sampleBtn">Try risky sample</button></div>
+<p id="verdict">Waiting for a URL.</p><div class="bar"><i id="bar" style="width:0%"></i></div>
+<p class="meta" id="explain"></p></section><div class="grid" id="features"></div>
+</main><script>
+let checks=0;const $=id=>document.getElementById(id);
+function analyse(raw){let u=raw.trim();if(!u)return null;let score=0,reasons=[];
+let f={length:u.length,dots:(u.match(/\./g)||[]).length,https:u.startsWith('https://'),
+digits:(u.match(/\d/g)||[]).length,special:(u.match(/[@\-_%]/g)||[]).length,
+ip:/\d+\.\d+\.\d+\.\d+/.test(u),shortener:/bit\.ly|tinyurl|t\.co/.test(u),
+keywords:/(login|verify|secure|account|update|free|prize)/i.test(u)};
+if(f.length>75){score+=20;reasons.push('Very long URL')}else if(f.length>50){score+=10;reasons.push('Long URL')}
+if(!f.https){score+=20;reasons.push('No HTTPS')}if(f.dots>3){score+=15;reasons.push('Many subdomains/dots')}
+if(f.digits>8){score+=10;reasons.push('Many digits')}if(f.special>3){score+=10;reasons.push('Many special characters')}
+if(f.ip){score+=25;reasons.push('IP address instead of domain')}if(f.shortener){score+=15;reasons.push('URL shortener')}
+if(f.keywords){score+=15;reasons.push('Sensitive keywords (login/verify/…)')}
+return{f,score:Math.min(score,100),reasons}}
+function check(){let r=analyse($('url').value);if(!r){$('verdict').textContent='Enter a URL first.';return}
+checks++;$('sChecks').textContent=checks;$('sRisk').textContent=r.score+'%';$('bar').style.width=r.score+'%';
+let v=$('verdict');v.className=r.score>=50?'risk':r.score>=25?'warn':'safe';
+v.textContent=r.score>=50?'⚠ High phishing risk':r.score>=25?'Caution — some risk signals':'✓ Looks low risk';
+$('explain').textContent=r.reasons.length?('Signals: '+r.reasons.join(' · ')):'No strong risk signals found in URL structure.';
+$('features').innerHTML=Object.entries(r.f).map(([k,val])=>`<div class="card"><b>${k}</b><p class="meta">${val}</p></div>`).join('')}
+$('checkBtn').addEventListener('click',check);$('url').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+$('sampleBtn').addEventListener('click',()=>{$('url').value='http://192.168.1.1/login-verify-account-update-free-prize';check()});
+</script></body></html>

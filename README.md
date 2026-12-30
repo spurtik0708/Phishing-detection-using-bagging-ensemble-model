@@ -6,7 +6,8 @@ ML classification of phishing URLs.
 ![Author](https://img.shields.io/badge/author-Spurthik%20Gurram-blue)
 
 ## Live demo
-See portfolio: https://spurthik.onrender.com/
+Live: https://spurtik0708.github.io/Phishing-detection-using-bagging-ensemble-model/
+Portfolio: https://spurthik.onrender.com/
 
 ## Features
 - Decision Trees + Bagging ensemble
